@@ -7,7 +7,7 @@
 <meta name="description" content="Shoggoth Studios: a studio in a box. A virtual production pipeline that takes what a client has and produces everything a traditional VFX house would. Film 2.0.">
 <meta name="theme-color" content="#141414">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +82,8 @@
     <h2 id="work-h">Our work</h2>
     <h3>Ren's Journey</h3>
     <p class="intro">A fantasy music video. A Shoggoth Studios film.</p>
-    <video class="film" controls playsinline preload="none" width="1470" height="630" poster="assets/work/rens-journey-poster.jpg" aria-label="Ren's Journey, 2 minutes 7 seconds"><source src="assets/work/rens-journey.mp4?v=2" type="video/mp4">Your browser cannot play this video. <a href="assets/work/rens-journey.mp4">Download the film</a>.</video>
+    <div id="stage" class="filmbox"><video id="film" class="film" controls playsinline preload="metadata" width="1470" height="630" poster="assets/work/rens-journey-poster.jpg" aria-label="Ren's Journey, 2 minutes 7 seconds"><source src="assets/work/rens-journey.mp4?v=2" type="video/mp4">Your browser cannot play this video. <a href="assets/work/rens-journey.mp4">Download the film</a>.</video><button type="button" class="shut" id="shut">Close</button></div>
+    <p class="cta"><button type="button" class="btn" id="big">Watch full screen</button></p>
   </div>
 </section>
 
@@ -106,5 +107,23 @@
     <p><span class="wordmark">Shoggoth Studios</span><br><span class="small">shoggothstudios.com</span></p>
   </div>
 </footer>
+<script>
+(function () {
+  var film = document.getElementById('film'), stage = document.getElementById('stage');
+  function shut() { stage.classList.remove('fill'); document.documentElement.classList.remove('noscroll'); }
+  function fill() { stage.classList.add('fill'); document.documentElement.classList.add('noscroll'); document.getElementById('shut').focus(); }
+  document.getElementById('big').addEventListener('click', function () {
+    var p = film.play(); if (p && p.catch) p.catch(function () {});
+    var go = film.requestFullscreen || film.webkitRequestFullscreen;
+    if (go && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try { var r = go.call(film); if (r && r.catch) r.catch(fill); } catch (e) { fill(); }
+    } else if (film.webkitEnterFullscreen) {
+      try { film.webkitEnterFullscreen(); } catch (e) { fill(); }
+    } else { fill(); }
+  });
+  document.getElementById('shut').addEventListener('click', shut);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+})();
+</script>
 </body>
 </html>
