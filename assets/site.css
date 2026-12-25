@@ -76,7 +76,13 @@ h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-sp
 @media (max-width:760px){
  body{font-size:17px}
  section{padding:56px 0}
- .top nav a:not(:last-child){display:none}
+ .top nav a:nth-last-child(n+3){display:none!important}
+ .top{padding:10px 16px;gap:10px}
+ .top .brand{gap:8px;font-size:min(17px,4.3vw);white-space:nowrap}
+ .top .brand img{width:30px;height:30px}
+ .top nav{white-space:nowrap}
+ .top nav a{margin-left:12px;padding:10px 0;font-size:14px;letter-spacing:0;display:inline-block}
+ .domain{font-size:clamp(12px,4.4vw,18px);letter-spacing:.12em}
  .splash-grid{grid-template-columns:1fr;gap:28px;text-align:left}
  .splash-mark{max-width:260px}
  .flow-wide,.scene-svg:not(.scene-tall){display:none}
