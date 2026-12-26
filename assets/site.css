@@ -123,3 +123,4 @@ h2.group{font-size:clamp(26px,3.4vw,36px);border-top:6px solid var(--ink);paddin
 .vgrid .work+.work{margin-top:0}
 .vgrid .intro{font-size:17px;margin-bottom:18px}
 @media (max-width:760px){.vgrid{grid-template-columns:1fr}}
+a.btn.get{font:700 18px/1.6 var(--body);margin-top:18px;background:none;color:var(--ink);border:3px solid var(--ink);padding:9px 22px}
