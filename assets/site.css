@@ -111,3 +111,15 @@ button.btn{border:0;font:700 18px/1.6 var(--body);cursor:pointer;margin-top:18px
 .filmbox.fill .shut{display:block;position:absolute;top:12px;right:12px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--amber);color:var(--ink);font:700 16px var(--body);cursor:pointer}
 .noscroll{overflow:hidden}
 .work+.work{margin-top:72px}
+.light .btn:hover{background:var(--ink);color:var(--bone)}
+.more{margin:56px 0 0}
+.film.wide{aspect-ratio:16/9}
+.filmbox:fullscreen{background:#000}
+.top nav a[aria-current]{color:var(--amber)}
+.vids h1{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(44px,7vw,84px);line-height:1;margin:0 0 40px}
+h2.group{font-size:clamp(26px,3.4vw,36px);border-top:6px solid var(--ink);padding-top:18px;margin:56px 0 24px}
+.vids h1+h2.group{margin-top:0}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+.vgrid .work+.work{margin-top:0}
+.vgrid .intro{font-size:17px;margin-bottom:18px}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}}

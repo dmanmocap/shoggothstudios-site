@@ -7,14 +7,14 @@
 <meta name="description" content="Shoggoth Studios: a studio in a box. A virtual production pipeline that takes what a client has and produces everything a traditional VFX house would. Film 2.0.">
 <meta name="theme-color" content="#141414">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="top">
   <a class="brand" href="#splash" aria-label="Shoggoth Studios, home"><img src="assets/mark_bone.svg" alt="" width="36" height="36"><span class="wordmark">Shoggoth Studios</span></a>
-  <nav aria-label="Sections"><a href="#ingest">Ingest</a><a href="#pipeline">Pipeline</a><a href="#scene">The scene</a><a href="#work">Our work</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#ingest">Ingest</a><a href="#pipeline">Pipeline</a><a href="#scene">The scene</a><a href="#work">Our work</a><a href="videos.html">Videos</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="main">
@@ -92,6 +92,7 @@
     <div class="filmbox"><video class="film" controls playsinline preload="metadata" width="1470" height="630" poster="assets/work/rens-journey-poster.jpg" aria-label="Ren's Journey, 2 minutes 7 seconds"><source src="assets/work/rens-journey.mp4?v=2" type="video/mp4">Your browser cannot play this video. <a href="assets/work/rens-journey.mp4">Download the film</a>.</video><button type="button" class="shut">Close</button></div>
     <p class="cta"><button type="button" class="btn big" aria-label="Watch full screen: Ren's Journey">Watch full screen</button></p>
     </article>
+    <p class="more"><a class="btn" href="videos.html">See all videos</a></p>
   </div>
 </section>
 
@@ -115,27 +116,6 @@
     <p><span class="wordmark">Shoggoth Studios</span><br><span class="small">shoggothstudios.com</span></p>
   </div>
 </footer>
-<script>
-(function () {
-  var works = [].slice.call(document.querySelectorAll('.work')), films = works.map(function (w) { return w.querySelector('.film'); });
-  function shutAll() { works.forEach(function (w) { w.querySelector('.filmbox').classList.remove('fill'); }); document.documentElement.classList.remove('noscroll'); }
-  works.forEach(function (w, n) {
-    var film = films[n], stage = w.querySelector('.filmbox'), shut = w.querySelector('.shut');
-    function fill() { stage.classList.add('fill'); document.documentElement.classList.add('noscroll'); shut.focus(); }
-    film.addEventListener('play', function () { films.forEach(function (f) { if (f !== film) f.pause(); }); });
-    w.querySelector('.big').addEventListener('click', function () {
-      var p = film.play(); if (p && p.catch) p.catch(function () {});
-      var go = film.requestFullscreen || film.webkitRequestFullscreen;
-      if (go && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
-        try { var r = go.call(film); if (r && r.catch) r.catch(fill); } catch (e) { fill(); }
-      } else if (film.webkitEnterFullscreen) {
-        try { film.webkitEnterFullscreen(); } catch (e) { fill(); }
-      } else { fill(); }
-    });
-    shut.addEventListener('click', shutAll);
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shutAll(); });
-})();
-</script>
+<script src="assets/films.js?v=1"></script>
 </body>
 </html>
