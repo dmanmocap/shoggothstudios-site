@@ -28,3 +28,27 @@
   document.addEventListener('webkitfullscreenchange', changed);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shutAll(); });
 })();
+
+/* Copy link buttons. If the browser will not copy, the link itself is shown so it can be pressed and held. */
+(function () {
+  function old(t) {
+    var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', '');
+    a.style.position = 'fixed'; a.style.top = '0'; a.style.opacity = '0'; document.body.appendChild(a);
+    a.select(); a.setSelectionRange(0, t.length); var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); return ok;
+  }
+  [].forEach.call(document.querySelectorAll('.copy'), function (b) {
+    var url = b.href, timer; b.setAttribute('aria-live', 'polite');
+    function say(ok) {
+      b.textContent = ok ? 'Link copied' : url.replace('https://', '');
+      clearTimeout(timer); if (ok) timer = setTimeout(function () { b.textContent = 'Copy link'; }, 2500);
+    }
+    function go(e) {
+      e.preventDefault();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say(true); }, function () { say(old(url)); });
+      else say(old(url));
+    }
+    b.addEventListener('click', go);
+    b.addEventListener('keydown', function (e) { if (e.key === ' ') go(e); });
+  });
+})();
